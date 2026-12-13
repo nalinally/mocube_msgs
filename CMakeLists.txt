@@ -10,6 +10,7 @@ find_package(geometry_msgs REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Vector2.msg"
   "msg/IrReceiver.msg"
+  "msg/ServoStatus.msg"
   "msg/Module.msg"
   "msg/Modules.msg"
   "msg/ServoCommand.msg"

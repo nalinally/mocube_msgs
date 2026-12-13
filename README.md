@@ -14,11 +14,19 @@ Modules
     ├── string addr           最後にパケットを受けた送信元 IP
     ├── float64 last_seen     最後の HEARTBEAT 時刻 (UNIX time [s])
     ├── bool online           last_seen から timeout (既定 3 秒) 以内
-    └── IrReceiver[] receivers  常に 3 要素, 順番は u, r, f
-        ├── string face       "u" / "r" / "f"
-        ├── int32 address     その面で最後に見えた隣のモジュールの ID
-        └── float64 t         その受信時刻 (UNIX time [s])
+    ├── IrReceiver[] receivers  常に 3 要素, 順番は u, r, f
+    │   ├── string face       "u" / "r" / "f"
+    │   ├── int32 address     その面で最後に見えた隣のモジュールの ID
+    │   └── float64 t         その受信時刻 (UNIX time [s])
+    ├── ServoStatus[] servos  サーボ 0..5 の書き込み結果。SERVO を一度も受けていなければ空
+    │   ├── int32 servo       ICS ID 0..5
+    │   ├── uint8 stretch     起動時のストレッチの書き込み NOT_TRIED (0) / OK (1) / FAILED (2)
+    │   └── uint8 command     最後の角度指令 / 脱力の書き込み (同上)
+    └── float64 servos_t      最後に SERVO を受けた時刻 (UNIX time [s])。未受信なら 0
 ```
+
+`ServoStatus` の OK / FAILED は「サーボから返事があったか」です。目標の角度に着いたかではありません。
+FAILED なら、サーボの電源・配線・ICS ID を疑ってください。
 
 ```
 ServoCommands                 /servo_commands (device_manager が購読)

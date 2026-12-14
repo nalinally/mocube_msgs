@@ -1,5 +1,5 @@
 # 1 モジュール分の推定位置 (mocube_estimator が出す)
-# 軸は全モジュール共通: r 面 = +x, f 面 = +y, u 面 = +z。ID0 を原点に固定
+# 軸は全モジュール共通: f 面 = +x, r 面 = +y, u 面 = +z。ID0 を原点に固定
 
 int32 id                     # Module.id
 bool localized               # 位置が決まっているか (赤外線か手動設定で一度でも置かれたら true)

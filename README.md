@@ -56,7 +56,7 @@ srv/SetGridPositions          /set_grid_positions (mocube_estimator のサービ
 └── --- bool success, string message
 ```
 
-座標の軸は全モジュール共通で、r 面 = +x, f 面 = +y, u 面 = +z、ID0 が原点です
+座標の軸は全モジュール共通で、f 面 = +x, r 面 = +y, u 面 = +z、ID0 が原点です
 (詳しくは [mocube_estimator](https://github.com/nalinally/mocube_estimator) の README)。
 
 `Vector2` は定義だけで現在は未使用です。

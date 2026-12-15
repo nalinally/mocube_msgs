@@ -20,10 +20,11 @@ Modules
     │   └── float64 t         その受信時刻 (UNIX time [s])
     ├── ServoStatus[] servos  サーボ 0..5 の書き込み結果。SERVO を一度も受けていなければ空
     │   ├── int32 servo       ICS ID 0..5
-    │   ├── uint8 stretch     起動時のストレッチの書き込み NOT_TRIED (0) / OK (1) / FAILED (2)
+    │   ├── uint8 stretch     起動時のストレッチと電流制限の書き込み (両方に返事があれば OK) NOT_TRIED (0) / OK (1) / FAILED (2)
     │   └── uint8 command     最後の角度指令 / 脱力の書き込み (同上)
     ├── float64 servos_t      最後に SERVO を受けた時刻 (UNIX time [s])。未受信なら 0
-    ├── int32[] servo_currents   サーボ 0..5 の電流 (ICS の値 0..63 正転 / 64..127 逆転、読まなかったら -1)。CUR を一度も受けていなければ空
+    ├── int32[] servo_currents   サーボ 0..5 の電流 (ICS の値 0..63 正転 / 64..127 逆転、読まなかったら -1)。CUR を一度も受けていなければ全部 -1
+    ├── float64[] servo_currents_signed  servo_currents を向きつきの連続値にしたもの (正転 +0..+63 / 逆転 -0..-63、読まなかったら NaN)。グラフはこちらで見る
     └── float64 servo_currents_t 最後に CUR を受けた時刻 (UNIX time [s])。未受信なら 0
 ```
 

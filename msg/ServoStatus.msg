@@ -6,5 +6,5 @@ uint8 OK = 1         # サーボから返事があった
 uint8 FAILED = 2     # 返事が無かった (サーボの電源が入っていない / 配線 / ID 違い)
 
 int32 servo          # ICS ID 0..5
-uint8 stretch        # 起動時のストレッチの書き込み (NOT_TRIED / OK / FAILED)
+uint8 stretch        # 起動時のストレッチと電流制限の書き込み (両方に返事があれば OK)
 uint8 command        # 最後の角度指令 / 脱力の書き込み (NOT_TRIED / OK / FAILED)

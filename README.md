@@ -22,7 +22,9 @@ Modules
     │   ├── int32 servo       ICS ID 0..5
     │   ├── uint8 stretch     起動時のストレッチの書き込み NOT_TRIED (0) / OK (1) / FAILED (2)
     │   └── uint8 command     最後の角度指令 / 脱力の書き込み (同上)
-    └── float64 servos_t      最後に SERVO を受けた時刻 (UNIX time [s])。未受信なら 0
+    ├── float64 servos_t      最後に SERVO を受けた時刻 (UNIX time [s])。未受信なら 0
+    ├── int32[] servo_currents   サーボ 0..5 の電流 (ICS の値 0..63 正転 / 64..127 逆転、読まなかったら -1)。CUR を一度も受けていなければ空
+    └── float64 servo_currents_t 最後に CUR を受けた時刻 (UNIX time [s])。未受信なら 0
 ```
 
 `ServoStatus` の OK / FAILED は「サーボから返事があったか」です。目標の角度に着いたかではありません。

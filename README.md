@@ -57,6 +57,11 @@ ModuleStates                  /module_states (mocube_estimator が publish)
 srv/SetGridPositions          /set_grid_positions (mocube_estimator のサービス)
 ├── GridPosition[] positions  指定したモジュールを格子座標に置き直す (id, x, y, z)
 └── --- bool success, string message
+
+srv/CalibrateImu              /calibrate_imu (mocube_estimator のサービス)。IMU の取り付けの傾きの初期化
+├── uint8 mode                LEVEL (0): 今の置き方を水平とする / FRONT_DOWN (1) / BACK_DOWN (2): f 面 / b 面が下がった傾きから向きを決める
+├── int32[] ids               対象。空なら IMU の届いている全モジュール
+└── --- bool success, string message
 ```
 
 座標の軸は全モジュール共通で、f 面 = +x, r 面 = +y, u 面 = +z、ID1 が原点です (ID1 がいなければ最初に置いたモジュール)

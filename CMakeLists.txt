@@ -19,6 +19,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ModuleState.msg"
   "msg/ModuleStates.msg"
   "srv/SetGridPositions.srv"
+  "srv/CalibrateImu.srv"
   "action/ExecuteMove.action"
   DEPENDENCIES action_msgs geometry_msgs
 )

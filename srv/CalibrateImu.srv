@@ -1,0 +1,12 @@
+# IMU の取り付けの傾きを初期化する (mocube_estimator の state_estimator が受ける)。
+# 直前の約 2 秒の値を使うので、モジュールを置いて 2 秒以上静止させてから呼ぶ。結果はファイルに残る
+
+uint8 LEVEL=0       # 水平な所に置いた状態を「傾き 0」にする。角速度のずれ (バイアス) も測る
+uint8 FRONT_DOWN=1  # f 面 (+x) が下がるように傾けた状態から、IMU のどの向きが f 面かを決める (LEVEL の後で)
+uint8 BACK_DOWN=2   # FRONT_DOWN と同じことを、b 面 (-x) が下がるように傾けた状態から決める
+
+uint8 mode
+int32[] ids         # 対象のモジュール。空なら IMU の値が届いている全モジュール
+---
+bool success        # 対象の全モジュールで成功したか (失敗したモジュールだけ前の値のまま)
+string message      # モジュールごとの結果

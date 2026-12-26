@@ -59,7 +59,7 @@ srv/SetGridPositions          /set_grid_positions (mocube_estimator のサービ
 └── --- bool success, string message
 
 srv/CalibrateImu              /calibrate_imu (mocube_estimator のサービス)。IMU の取り付けの傾きの初期化
-├── uint8 mode                LEVEL (0): 今の置き方を水平とする / FRONT_DOWN (1) / BACK_DOWN (2): f 面 / b 面が下がった傾きから向きを決める
+├── uint8 mode                LEVEL (0): 今の置き方を水平とする / FRONT_DOWN (1) / BACK_DOWN (2) / LEFT_DOWN (3): f 面 / b 面 / l 面が下がった傾きから向きを決める
 ├── int32[] ids               対象。空なら IMU の届いている全モジュール
 └── --- bool success, string message
 ```

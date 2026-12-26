@@ -4,6 +4,7 @@
 uint8 LEVEL=0       # 水平な所に置いた状態を「傾き 0」にする。角速度のずれ (バイアス) も測る
 uint8 FRONT_DOWN=1  # f 面 (+x) が下がるように傾けた状態から、IMU のどの向きが f 面かを決める (LEVEL の後で)
 uint8 BACK_DOWN=2   # FRONT_DOWN と同じことを、b 面 (-x) が下がるように傾けた状態から決める
+uint8 LEFT_DOWN=3   # FRONT_DOWN と同じことを、l 面 (-y) が下がるように傾けた状態から決める
 
 uint8 mode
 int32[] ids         # 対象のモジュール。空なら IMU の値が届いている全モジュール

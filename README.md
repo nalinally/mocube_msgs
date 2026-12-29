@@ -46,6 +46,7 @@ ServoCommands                 /servo_commands (device_manager が購読)
 
 ```
 ModuleStates                  /module_states (mocube_estimator が publish)
+VisionPositions               /vision/positions (カメラの画像で測った位置。mocube_estimator が受ける)
 ├── float64 t                 publish 時刻 (UNIX time [s])
 └── ModuleState[] modules     ID 順
     ├── int32 id              Module.id

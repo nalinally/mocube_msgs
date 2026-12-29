@@ -20,6 +20,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ModuleStates.msg"
   "msg/VisionPosition.msg"
   "msg/VisionPositions.msg"
+  "msg/MeasuredAxes.msg"
+  "msg/MeasuredStates.msg"
   "srv/SetGridPositions.srv"
   "srv/CalibrateImu.srv"
   "action/ExecuteMove.action"

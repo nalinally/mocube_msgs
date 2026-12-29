@@ -74,6 +74,14 @@ VisionPositions               /vision/positions (カメラの画像 1 コマで�
     └── float64 score         面の見本との一致度
 ```
 
+```
+MeasuredStates                /vision/used (推定位置をカメラで確かめた時刻。mocube_estimator が出し、mocube_executor が受ける)
+├── float64 t                 publish した時刻 (UNIX time [s])
+└── MeasuredAxes[] modules    一度でも確かめたモジュールだけ
+    ├── int32 id              Module.id
+    └── float64[3] t          x, y, z の向きごとの、最後に確かめた時刻。確かめていなければ 0
+```
+
 座標の軸は全モジュール共通で、f 面 = +x, r 面 = +y, u 面 = +z、ID1 が原点です (ID1 がいなければ最初に置いたモジュール)
 (詳しくは [mocube_estimator](https://github.com/nalinally/mocube_estimator) の README)。
 

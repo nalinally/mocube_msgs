@@ -46,7 +46,6 @@ ServoCommands                 /servo_commands (device_manager が購読)
 
 ```
 ModuleStates                  /module_states (mocube_estimator が publish)
-VisionPositions               /vision/positions (カメラの画像で測った位置。mocube_estimator が受ける)
 ├── float64 t                 publish 時刻 (UNIX time [s])
 └── ModuleState[] modules     ID 順
     ├── int32 id              Module.id
@@ -63,6 +62,16 @@ srv/CalibrateImu              /calibrate_imu (mocube_estimator のサービス)�
 ├── uint8 mode                LEVEL (0): 今の置き方を水平とする / FRONT_DOWN (1) / BACK_DOWN (2) / LEFT_DOWN (3): f 面 / b 面 / l 面が下がった傾きから向きを決める
 ├── int32[] ids               対象。空なら IMU の届いている全モジュール
 └── --- bool success, string message
+```
+
+```
+VisionPositions               /vision/positions (カメラの画像 1 コマで測った位置。mocube_estimator が受ける)
+├── float64 t                 撮った時刻 (UNIX time [s])
+└── VisionPosition[] positions  測れたモジュールだけ
+    ├── int32 id              Module.id
+    ├── geometry_msgs/Point position  位置 [m]。原点はどこでもよい。測れない向きは nan
+    ├── float64 angle_deg     画像の面内の傾き [deg]
+    └── float64 score         面の見本との一致度
 ```
 
 座標の軸は全モジュール共通で、f 面 = +x, r 面 = +y, u 面 = +z、ID1 が原点です (ID1 がいなければ最初に置いたモジュール)
